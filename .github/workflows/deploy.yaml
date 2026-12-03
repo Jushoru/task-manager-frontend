@@ -1,0 +1,60 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+  workflow_dispatch:
+
+concurrency:
+  group: task-manager-frontend-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # На сервер едут только статические файлы - без .git, .github, .gitignore и т.п.
+      - name: Pack
+        run: |
+          shopt -s nullglob
+          mkdir dist
+          cp *.html *.js *.css *.svg *.png *.ico dist/
+          tar -czf task-manager-frontend.tar.gz -C dist .
+
+      - name: Upload to server
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          fingerprint: ${{ vars.SERVER_FINGERPRINT }}
+          source: 'task-manager-frontend.tar.gz'
+          target: '/var/www/task-manager/'
+
+      # Express читает статику с диска на каждый запрос, поэтому перезапуск
+      # сервиса не нужен: достаточно подменить файлы.
+      - name: Deploy on server
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          fingerprint: ${{ vars.SERVER_FINGERPRINT }}
+          script: |
+            set -eu
+            cd /var/www/task-manager
+
+            rm -rf frontend.new
+            mkdir frontend.new
+            tar -xzf task-manager-frontend.tar.gz -C frontend.new
+            rm -f task-manager-frontend.tar.gz
+            rm -rf frontend
+            mv frontend.new frontend
+
+            echo "Фронтенд обновлён"
