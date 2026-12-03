@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" data-page="login">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Вход — Список дел</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/auth-guard.js"></script>
+</head>
+<body>
+  <main class="app auth-page">
+    <h1>Список дел</h1>
+
+    <section class="panel">
+      <label for="token-input">Bearer-токен</label>
+      <input id="token-input" type="password" autocomplete="off" placeholder="Вставьте токен" />
+      <button id="token-save">Войти</button>
+      <p id="status" class="muted"></p>
+    </section>
+  </main>
+
+  <script src="/login.js"></script>
+</body>
+</html>

@@ -5,6 +5,10 @@
   --border: #d8d8d8;
   --muted: #6b6b6b;
   --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --panel-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -14,6 +18,10 @@
     --border: #333;
     --muted: #9a9a9a;
     --accent: #5b8cff;
+    --accent-soft: rgba(91, 140, 255, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --panel-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -36,7 +44,27 @@ body {
 
 h1 {
   font-size: 1.5rem;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.topbar h1 {
+  margin-bottom: 0;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .panel {
@@ -44,6 +72,8 @@ h1 {
   border-radius: 10px;
   padding: 16px;
   margin-bottom: 16px;
+  background: color-mix(in srgb, var(--accent) 3%, transparent);
+  box-shadow: var(--panel-shadow);
 }
 
 .panel label {
@@ -62,6 +92,20 @@ input[type="password"] {
   background: transparent;
   color: var(--fg);
   font-size: 1rem;
+  transition: border-color 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 
 #add-form {
@@ -82,26 +126,42 @@ button {
   font-size: 0.95rem;
   cursor: pointer;
   white-space: nowrap;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease;
 }
 
 button:hover {
   opacity: 0.9;
 }
 
-button.secondary {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-
-#token-panel button,
-#auth-panel button {
-  margin-top: 8px;
-}
-
 .muted {
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.icon-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.icon-btn.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: 0 0 0 3px var(--danger-soft);
 }
 
 #task-list {
@@ -127,9 +187,60 @@ button.secondary {
 
 .task input[type="text"] {
   flex: 1;
+  border-color: transparent;
+  background: transparent;
+}
+
+.task input[type="text"]:hover {
+  border-color: var(--border);
 }
 
 .task.done input[type="text"] {
   text-decoration: line-through;
   color: var(--muted);
+}
+
+/* Auth page */
+.auth-page {
+  max-width: 420px;
+  padding-top: 15vh;
+}
+
+.auth-page h1 {
+  text-align: center;
+  border-left: none;
+  padding-left: 0;
+}
+
+.auth-page .panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 404 page */
+.not-found {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.not-found h1 {
+  font-size: 3rem;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+}
+
+.button-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  opacity: 0.9;
 }

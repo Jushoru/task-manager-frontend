@@ -2,34 +2,12 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Список дел</title>
-  <link rel="stylesheet" href="styles.css" />
+  <script>
+    location.replace(localStorage.getItem('taskManagerToken') ? '/tasks' : '/auth');
+  </script>
 </head>
 <body>
-  <main class="app">
-    <h1>Список дел</h1>
-
-    <section class="panel" id="auth-panel">
-      <label for="token-input">Bearer-токен</label>
-      <input id="token-input" type="password" autocomplete="off" placeholder="Вставьте токен" />
-      <button id="token-save">Сохранить</button>
-      <p id="author-info" class="muted"></p>
-    </section>
-
-    <section class="panel">
-      <form id="add-form">
-        <input id="title-input" type="text" placeholder="Новое дело" maxlength="200" required />
-        <button type="submit">Добавить</button>
-      </form>
-    </section>
-
-    <section class="panel">
-      <ul id="task-list"></ul>
-      <p id="status" class="muted"></p>
-    </section>
-  </main>
-
-  <script src="app.js"></script>
+  <noscript>Включите JavaScript, чтобы пользоваться приложением.</noscript>
 </body>
 </html>
