@@ -16,8 +16,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # Репозиторий в формате SHA-256: checkout умеет его только с v6.0.3.
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # На сервер едут только статические файлы - без .git, .github, .gitignore и т.п.
       - name: Pack
